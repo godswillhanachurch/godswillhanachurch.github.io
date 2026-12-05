@@ -205,3 +205,40 @@ if ('serviceWorker' in navigator) {
     document.addEventListener('visibilitychange',function(){ if(document.hidden) stop(); });
   });
 })();
+
+/* 문의하기: 모든 페이지 오른쪽 아래 떠 있는 버튼 + 휴대폰 아래 바로가기 줄 + data-ask 버튼 (2026-12-05) */
+(function(){
+  if(document.querySelector('link[href*="nbm.css"]')) return;          // 브릿지 사이트 제외
+  var FORM='https://forms.gle/RAD48kLWuuGoFtns7';                    // 문의 구글폼
+  var I={
+    q:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z"/><path d="M9.6 8.2a2.4 2.4 0 1 1 3.4 2.2c-.6.3-1 .8-1 1.4M12 13.6h.01"/></svg>',
+    faq:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.4a2.4 2.4 0 1 1 3.3 2.2c-.6.3-1 .8-1 1.4M12 16h.01"/></svg>',
+    mail:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg>',
+    pray:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.5A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 2.5C19 15.6 12 20 12 20z"/></svg>',
+    map:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>'
+  };
+  var inSite=/\/(index\.html)?$/.test(location.pathname)?'':'index.html';
+  var wrap=document.createElement('div'); wrap.className='ask';
+  wrap.innerHTML='<button type="button" class="ask-fab" aria-expanded="false" aria-controls="askPanel">'+I.q+'<span>문의하기</span></button>'
+   +'<div class="ask-panel" id="askPanel" role="dialog" aria-label="문의하기" hidden>'
+   +'<div class="ask-top"><b>무엇이 궁금하신가요?</b><button type="button" class="ask-x" aria-label="닫기">×</button></div>'
+   +'<p class="ask-lead">편하게 물어보세요. 확인하는 대로 답해 드리겠습니다.</p>'
+   +'<ul class="ask-list">'
+   +'<li><a href="welcome.html#faq">'+I.faq+'<span><b>자주 묻는 질문</b><small>예배·주차·등록 등 먼저 확인해 보세요</small></span></a></li>'
+   +'<li><a href="'+FORM+'" target="_blank" rel="noopener">'+I.mail+'<span><b>문의하기</b><small>궁금한 점을 남겨 주세요</small></span></a></li>'
+   +'<li><a href="https://forms.gle/axMa5vcBnpzwUkuK8" target="_blank" rel="noopener">'+I.pray+'<span><b>기도·심방 요청</b><small>언제든 신청해 주세요</small></span></a></li>'
+   +'<li><a href="'+inSite+'#visit">'+I.map+'<span><b>오시는 길 · 주차</b><small>신항동로 226 · 상가 2층</small></span></a></li>'
+   +'</ul></div>';
+  document.body.appendChild(wrap);
+  var fab=wrap.querySelector('.ask-fab'), panel=wrap.querySelector('.ask-panel');
+  function open(o){ panel.hidden=!o; wrap.classList.toggle('open',o); fab.setAttribute('aria-expanded',o); if(o) panel.querySelector('a').focus({preventScroll:true}); }
+  fab.addEventListener('click',function(){ open(panel.hidden); });
+  wrap.querySelector('.ask-x').addEventListener('click',function(){ open(false); fab.focus(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!panel.hidden){ open(false); fab.focus(); } });
+  document.addEventListener('click',function(e){ if(!panel.hidden&&!wrap.contains(e.target)&&!e.target.closest('[data-ask]')) open(false); });
+  panel.addEventListener('click',function(e){ if(e.target.closest('a')) open(false); });
+  // 휴대폰 아래 바로가기 줄에 '문의하기' 추가
+  var q=document.querySelector('nav.quick');
+  if(q && !q.querySelector('[data-ask]')){ var b=document.createElement('button'); b.type='button'; b.setAttribute('data-ask',''); b.textContent='문의하기'; q.appendChild(b); q.classList.add('quick-3'); }
+  document.addEventListener('click',function(e){ var t=e.target.closest('[data-ask]'); if(t){ e.preventDefault(); open(true); } });
+})();

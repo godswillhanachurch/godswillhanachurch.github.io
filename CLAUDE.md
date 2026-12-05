@@ -27,6 +27,7 @@
 | en.html | English | 영어 안내 (예배 시간·위치·연락처·소개, 해외선교 FaithMission·북한선교 NBM 짧은 소개 2026-11-12) |
 
 - 공통 스크립트 site.js: 메뉴, 스크롤 시 헤더 줄이기, 슬라이드, 모바일 키워드 버튼, 주보 목록(`var B`), 바닥글 누적 방문 수.
+- 문의하기(2026-12-05, site.js 끝·style.css 끝): 모든 교회 페이지 오른쪽 아래 떠 있는 '문의하기' 버튼(휴대폰은 아래 바로가기 줄 세 번째 칸) → 창: 자주 묻는 질문(welcome.html#faq) · 문의하기(구글폼 https://forms.gle/RAD48kLWuuGoFtns7) · 기도·심방 요청(https://forms.gle/axMa5vcBnpzwUkuK8) · 오시는 길. `data-ask` 속성이 있는 버튼도 이 창을 엶(welcome.html FAQ 아래). 브릿지 사이트(nbm.css 있는 페이지)에선 나오지 않음.
 - cal.js + events.json: 교회 일정 달력(news.html). 브릿지 동역하기 페이지도 이 cal.js를 불러 씀 — `#churchCal`에 data-src(일정 파일 주소)·data-only="ministry"(kind ministry이거나 이름에 반찬·북향민·탈북민·아웃리치·브릿지·호스팅·게더링·NK·드림빌더가 든 일정만)를 주면 그렇게 동작(2026-11-14). cal.js를 고치면 브릿지 달력도 확인.
 - sw.js(PWA, 네트워크 우선), manifest.webmanifest, icons/: 홈 화면 앱.
 
