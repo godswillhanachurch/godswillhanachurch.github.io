@@ -2237,3 +2237,51 @@ i.k-mission{background:var(--k-mission,#2fa4e0)!important}.cal-bar.k-mission{bac
   .s-xmas .xm-time li{font-size:.84rem!important}
   .s-xmas .xm-time li.xm-s{letter-spacing:-.02em}
 }
+/* 홈 배너 4: 2027 FaithMission 케냐 (아프리카 노을 배경, 2026-12-06) */
+.s-ke .slide-text *{text-shadow:0 1px 10px rgba(30,12,4,.45)}
+.s-ke .af-pre{font-family:var(--f-body)!important;font-weight:700!important;letter-spacing:.12em;color:#fde7ad!important;font-size:clamp(.95rem,.85rem + .4vw,1.15rem)!important;text-transform:uppercase}
+.s-ke .slide-title{font-family:var(--f-serif)!important;color:#fff!important;font-size:clamp(2.6rem,5.6vw,4.4rem)!important;line-height:1.05}
+.s-ke .ke-ko{font-family:var(--f-body);font-size:.36em;font-weight:700;color:#fde7ad;margin-left:.5em;letter-spacing:.04em;vertical-align:.45em}
+.s-ke .ke-body{color:#fff!important;font-family:var(--f-body)!important;font-weight:500;font-size:clamp(.95rem,.85rem + .35vw,1.1rem)!important;line-height:1.6}
+.s-ke .ke-time{border-top-color:rgba(255,255,255,.35)!important;flex-direction:column!important;gap:.45rem!important}
+.s-ke .ke-time li{color:#fff!important;font-size:.98rem!important;font-weight:600!important}
+.s-ke .ke-time b{background:rgba(42,20,10,.55)!important;border:1px solid rgba(253,231,173,.55);color:#fde7ad!important;text-shadow:none!important}
+.s-ke .ke-time li.ke-due b{background:#b3343a!important;border-color:#b3343a;color:#fff!important}
+.s-ke .slide-btns{margin-top:.9rem}
+.s-ke .sbtn-fill{background:#fde7ad!important;border-color:#fde7ad!important;color:#3a1d0f!important;text-shadow:none!important}
+@media (max-width:760px){
+  .s-ke .slide-title{font-size:2.6rem!important}
+  .s-ke .ke-body{font-size:.88rem!important}
+  .s-ke .ke-time li{font-size:.86rem!important;white-space:normal}
+}
+@media (max-width:760px){
+  .s-ke::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,20,10,.1) 0%,rgba(42,20,10,.5) 45%,rgba(42,20,10,.35) 100%);pointer-events:none;z-index:1}
+  .s-ke .slide-text{z-index:2}
+}
+/* 케냐 배너 글꼴 정리: 제목만 명조, 나머지 프리텐다드, 크기·대비 올림, 꼬리표는 성탄 배너와 같은 모양 (2026-12-06) */
+.s-ke .slide-text *{text-shadow:0 1px 12px rgba(30,12,4,.6)}
+.s-ke .af-pre{font-size:clamp(1rem,.9rem + .4vw,1.2rem)!important;color:#fff1c7!important;text-transform:none;letter-spacing:.06em}
+.s-ke .ke-ko{font-size:.4em;color:#fff1c7}
+.s-ke .ke-body{display:block!important;font-size:clamp(1rem,.9rem + .4vw,1.2rem)!important;font-weight:600!important;line-height:1.6!important}
+.s-ke .ke-time li{font-family:var(--f-body)!important;font-size:1.02rem!important;font-weight:700!important}
+.s-ke .ke-time b{background:#6b3a1f!important;border:0!important;color:#fff!important;font-size:13px!important;padding:.15rem .6rem!important}
+.s-ke .ke-time li:nth-child(2) b{background:#2f5d4a!important}
+.s-ke .ke-time li.ke-due b{background:#b3343a!important}
+.s-ke .sbtn-fill{font-size:1rem!important;font-weight:800!important;height:46px;padding:0 24px}
+@media (max-width:760px){
+  .s-ke .af-pre{font-size:1rem!important}
+  .s-ke .ke-body{font-size:.9rem!important;font-weight:600!important}
+  .s-ke .ke-body br{display:none}
+  .s-ke .ke-time li{font-size:.9rem!important}
+  .s-ke .ke-time b{font-size:12px!important}
+  .s-ke .sbtn-fill{font-size:.92rem!important;height:42px}
+}
+/* 모든 배너: 꼬리표·번호·버튼 안 글자를 가로세로 가운데로 (2026-12-06) */
+.slides .af-time b,.slides .af-tag{display:inline-flex!important;align-items:center!important;justify-content:center!important;height:24px!important;min-width:44px;padding:0 .6rem!important;line-height:1!important;box-sizing:border-box;flex:none}
+.slides .af-time li{align-items:center!important}
+.slides .slide-goals b{display:inline-flex!important;align-items:center!important;justify-content:center!important;line-height:1!important;flex:none}
+.slides .slide-goals li{align-items:center!important}
+.slides .sbtn,.slides .more-pill{display:inline-flex!important;align-items:center!important;justify-content:center!important;line-height:1!important}
+@media (max-width:760px){.slides .af-time b,.slides .af-tag{height:22px!important;min-width:40px;padding:0 .5rem!important}}
+@media (max-width:760px){.slides>.slide.s3{height:100%!important;min-height:100%!important}}
+#kenya .ph img{object-position:0% 50%}
