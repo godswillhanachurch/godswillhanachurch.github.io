@@ -90,7 +90,7 @@
 - 브릿지 사이트는 경로 앞에 "bridge"를 붙여 같은 계정에 집계합니다.
 
 ## 교회이야기 대표 소식 (2026-12-06)
-- 대표 소식(news.html `article.feature.fs`)은 배너처럼 넘겨 보는 세 장: ① `#christmas` 성탄절 특별한 밤 예배(images/news-xmas.jpg — 홈 성탄 배너를 16:9로 찍은 그림, 누르면 #calendar) ② `#kenya` 2027 FaithMission 케냐(images/news-kenya.jpg, 누르면 신청서) ③ 얼감감 프로젝트(지난 소식). 아프리카 시리즈는 사용자 요청으로 뺌. 홈 성탄 배너를 누르면 news.html#christmas. 홈 '교회이야기' 바로가기 카드 사진은 images/explore-xmas.jpg(예전 explore-africa.jpg). 넘김 코드는 site.js 끝(.fs), 휴대폰에선 자동 넘김 없음.
+- 대표 소식(news.html `article.feature.fs`)은 배너처럼 넘겨 보는 두 장: ① `#christmas` 성탄절 특별한 밤 예배(images/news-xmas.jpg — 홈 성탄 배너를 16:9로 찍은 그림, 누르면 #calendar) ② `#kenya` 2027 FaithMission 케냐(images/news-kenya.jpg, 누르면 신청서). 얼감감 프로젝트는 2026-12-06 사용자 요청으로 뺌. 아프리카 시리즈는 사용자 요청으로 뺌. 홈 성탄 배너를 누르면 news.html#christmas. 홈 '교회이야기' 바로가기 카드 사진은 images/explore-xmas.jpg(예전 explore-africa.jpg). 넘김 코드는 site.js 끝(.fs), 휴대폰에선 자동 넘김 없음.
 
 ## 하지 말 것 / 보류 중
 - 브릿지 홈페이지 링크: 11-11에 잠시 닫았다가 2026-11-14 다시 엶(nk.html 3곳).
