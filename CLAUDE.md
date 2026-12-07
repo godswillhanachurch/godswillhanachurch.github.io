@@ -78,10 +78,10 @@
 - 설교 카드 이미지: `images/sermon-slide-YYYYMMDD.jpg`. 2026-11-23부터 드라이브 PPT를 쓰지 않고, 기존 슬라이드 모양(남색 바탕·금색 세로줄·날짜·제목·본문·'말씀선포 · 설교자')에 기본 정보만 바꿔 `.github/scripts/make_sermon_slide.py`로 만듭니다(사용자 요청). 영상이 올라오면 update_sermon.py가 설명란의 제목·본문·설교자로 자동 생성(없을 때만, 최근 2개 유지, Actions에서 fonts-noto-cjk 설치). 토요일 예약 작업은 주보 앞면(말씀봉독·말씀선포·제목)으로 미리 만들어 둡니다. 만들 수 없으면 유튜브 썸네일(images/sermon-thumb.jpg).
 
 ### 주보·설교 슬라이드 정기 반영 (Claude 예약 작업)
-- 예약 작업 "주보 홈페이지 반영" (trig_01EaFnb7fa2zKVsmqZCeNerD) — 토·일 오전 7:51, 오후 7:51(한국 시간).
+- 예약 작업 "주보 홈페이지 반영" (trig_01EaFnb7fa2zKVsmqZCeNerD) — 토·일 오전 7:51, 오후 7:51(한국 시간). ※2026-12-07 확인 시 이 계정의 예약 작업 목록에 보이지 않음(지워졌거나 다른 프로젝트로 옮겨졌을 수 있음). 451호는 손으로 반영함.
 - A. 설교 카드 그림: 드라이브에서 찾지 않고(2026-11-23 사용자 요청) 주보 앞면의 제목·본문·설교자로 make_sermon_slide.py를 돌려 images/sermon-slide-YYYYMMDD.jpg를 만듦 (최근 2개만 유지).
 - B. 주보: 드라이브 '주보모음'(1EtINnXzQiCXV51iWvgbT79JITscg4jIg) / '2026년'(18YJYDZJQ3z-CUKhgkdVyp2931BWQM-kT)의 `하나되는주보_NNN_MMDD.pdf` → bulletin-NNN-1.jpg·-2.jpg, site.js `var B`(최근 4호), news.html 주보 표·보기, 바닥글, 소식 3개, events.json 갱신.
-- 주보는 출석·헌금 내역까지 원본 그대로 이미지로 공개합니다(사용자 허락).
+- 주보 앞면의 인원·헌금 표는 2026-12-07부터 가려서 올립니다(사용자 요청). 변환 뒤 `python3 .github/scripts/blind_bulletin.py bulletin-NNN-1.jpg`로 표 내용을 흐리게 가리고 '인원·헌금 내역은 홈페이지에 공개하지 않습니다' 문구를 얹음(제목줄은 남김). site.js 주보 보기는 앞면을 `-1.jpg?v=2`로 불러 예전(가리기 전) 그림이 캐시에 남지 않게 함.
 - 단, 사용자가 정한 특정 이름(교회 청소 안내 등)은 홈페이지에 올릴 때 항상 지웁니다(2026-11-21). 이름은 공개 저장소에 적지 않고 예약 작업 "주보 홈페이지 반영" 안내에만 적혀 있습니다. 주보 이미지는 `HIDE='이름' python3 .github/scripts/bulletin_to_jpg.py 주보.pdf NNN .`(pymupdf 필요)로 만들면 그 이름과 앞 쉼표를 글자째 지우고 변환합니다.
 - 드라이브의 주소록 등 개인정보 파일은 열지 않습니다.
 
