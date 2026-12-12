@@ -53,6 +53,11 @@ def nice_passage(p):
 
 
 def wrap(draw, text, f):
+    # 한 줄에 다 안 들어가고 쉼표가 있으면 쉼표 뒤에서 나눔 (예: '모이는 교회, / 다시 보내는 교회')
+    if draw.textlength(text, font=f) > TITLE_MAX and ", " in text:
+        a, b = text.split(", ", 1)
+        if draw.textlength(a + ",", font=f) <= TITLE_MAX and draw.textlength(b, font=f) <= TITLE_MAX:
+            return [a + ",", b]
     words, lines, cur = text.split(), [], ""
     for w in words:
         t = (cur + " " + w).strip()
