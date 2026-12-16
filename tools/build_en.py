@@ -136,6 +136,9 @@ def build():
         for h in soup.select('.msn-4e h3'):
             if h.get_text(strip=True) in E4:
                 h.string = E4[h.get_text(strip=True)]
+        for th in soup.select('.latest:not(.latest-short) > a.thumb'):   # 설교 카드: 한국어 슬라이드 그림 대신 영어 글자로 그림
+            for im in th.select('img.thumb-img'): im.decompose()
+            th['class']=th.get('class',[])+['thumb-en']
         for sm in soup.select('.msn-mini > .msn-en'):   # 영어 제목과 겹치는 작은 영어
             sm.decompose()
         for sm in soup.select('.ke-ko'):   # 배너의 '케냐'(영어 Kenya와 겹침)

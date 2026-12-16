@@ -2305,3 +2305,21 @@ html[lang="en"] .nbm-vp-en{display:none}
 html[lang="en"] .staff .badge b{font-size:15px!important;line-height:1.2}html[lang="en"] .person.staff .badge .role{font-size:12px!important}
 html[lang="en"] .msn-chips li{white-space:nowrap;padding-left:6px;padding-right:6px}
 html[lang="en"] .slides .af-time b{width:auto!important;min-width:3.6em;padding-left:.5em!important;padding-right:.5em!important;white-space:nowrap}
+/* 영어판 설교 카드: 한국어 슬라이드 그림 대신 글자로 그림(2026-12-16) */
+.thumb.thumb-en{background:#10243d!important;color:#fff;padding:0!important;display:block;overflow:hidden;position:relative}
+.thumb-en::before{content:"";position:absolute;left:7%;top:16%;bottom:16%;width:4px;background:#d4a64a;border-radius:2px}
+.thumb.thumb-en .thumb-date,.thumb.thumb-en strong,.thumb.thumb-en .thumb-meta{display:block!important;position:absolute;left:calc(7% + 22px);right:30%}
+.thumb-en .thumb-date{top:17%;color:#d4a64a!important;font-weight:700;font-size:var(--t-xs)!important;letter-spacing:.04em}
+.thumb-en strong{top:32%;color:#fff;font-family:var(--f-body)!important;font-weight:800!important;font-size:clamp(1.2rem,2vw,1.75rem)!important;line-height:1.3!important;letter-spacing:-.02em!important;text-wrap:balance}
+.thumb-en .thumb-meta{bottom:17%;color:#6fc3b4!important;font-weight:600;font-size:var(--t-xs)!important}
+.thumb.thumb-en .play{position:absolute!important;left:auto!important;right:9%!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;margin:0!important}
+@media (max-width:760px){.thumb.thumb-en .play{transform:translateY(-50%) scale(.85)!important;right:6%!important}.thumb-en strong{font-size:1.15rem!important}}
+@media (max-width:760px){
+  .thumb.thumb-en{aspect-ratio:16/9}
+  .thumb-en::before{left:6%;top:13%;bottom:13%}
+  .thumb.thumb-en .thumb-date,.thumb.thumb-en strong,.thumb.thumb-en .thumb-meta{left:calc(6% + 16px);right:27%}
+  .thumb-en .thumb-date{top:13%;font-size:11px!important;white-space:nowrap}
+  .thumb-en strong{top:30%;font-size:1.05rem!important}
+  .thumb-en .thumb-meta{bottom:13%;font-size:12px!important}
+  .thumb.thumb-en .play{display:grid!important;place-items:center;opacity:1!important;visibility:visible!important}
+}
