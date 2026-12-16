@@ -24,7 +24,7 @@
 | news.html | 교회소식 | 소식 목록, 주보 목록·보기(최근 4주), 행사 앨범(2026-11-17 화보형 `.album-mag`: 주일예배(큰 칸)·해외선교·다음세대·북한선교(큰 칸) 네 앨범, 큰 칸은 li에 `album-big`. 카드마다 data-photos의 사진이 4초쯤마다 자동으로 바뀜(site.js 끝). 제목 글꼴은 고운돋움(Gowun Dodum, news.html에서만 불러옴). 사진을 추가할 땐 해당 앨범 data-photos에 넣고 album-count 글자도 고침. 반찬·밀키트 사진은 '북한선교' 앨범에) |
 | mission.html | 해외선교 | FaithMission, 아웃리치, 파송·협력 선교사, 후원 |
 | nk.html | 북한선교 | NBM과의 연합 사역, 비전·우리가 바라보는 것·목표, 우리의 가치, 걸어온 길, 사역, 4E 프로세스, 함께하기 (비전~걸어온 길은 브릿지 about.html과 같은 내용으로 맞춤, 2026-11-12. 가치·연혁 동작 코드는 nk.html 안 script) |
-| en.html | English | 영어 안내 (예배 시간·위치·연락처·소개, 해외선교 FaithMission·북한선교 NBM 짧은 소개 2026-11-12) |
+| en.html | (EN 버튼) | 영어판 홈 — build_en.py가 index.html로 만듦(2026-12-16, 아래 '영어판') |
 
 - 공통 스크립트 site.js: 메뉴, 스크롤 시 헤더 줄이기, 슬라이드, 모바일 키워드 버튼, 주보 목록(`var B`), 바닥글 누적 방문 수.
 - 문의하기(2026-12-05, site.js 끝·style.css 끝): 모든 교회 페이지 오른쪽 아래 떠 있는 '문의하기' 버튼(휴대폰은 아래 바로가기 줄 세 번째 칸) → 창: 자주 묻는 질문(welcome.html#faq) · 문의하기(구글폼 https://forms.gle/RAD48kLWuuGoFtns7) · 기도·심방 요청(https://forms.gle/axMa5vcBnpzwUkuK8) · 오시는 길. `data-ask` 속성이 있는 버튼도 이 창을 엶(welcome.html FAQ 아래). 브릿지 사이트(nbm.css 있는 페이지)에선 나오지 않음.
@@ -92,6 +92,14 @@
 
 ## 교회이야기 대표 소식 (2026-12-06)
 - 대표 소식(news.html `article.feature.fs`)은 배너처럼 넘겨 보는 두 장: ① `#christmas` 성탄절 특별한 밤 예배(images/news-xmas.jpg — 홈 성탄 배너를 16:9로 찍은 그림, 누르면 #calendar) ② `#kenya` 2027 FaithMission 케냐(images/news-kenya.jpg, 누르면 신청서). 얼감감 프로젝트는 2026-12-06 사용자 요청으로 뺌. 아프리카 시리즈는 사용자 요청으로 뺌. 홈 성탄 배너를 누르면 news.html#christmas. 홈 '교회이야기' 바로가기 카드 사진은 images/explore-xmas.jpg(예전 explore-africa.jpg). 넘김 코드는 site.js 끝(.fs), 휴대폰에선 자동 넘김 없음.
+
+## 영어판 (2026-12-16)
+- 영어 페이지: en.html(홈 — 예전 영어 안내 페이지를 대신함) · en-about · en-greeting · en-welcome · en-news · en-mission · en-nk. 머리글 '처음 오신 분' 버튼 왼쪽 KO | EN 버튼(.lang-sw)으로 같은 페이지의 다른 언어판으로 감. 예전 메뉴의 'English' 항목은 CSS로 숨김(.nav-en).
+- **영어 페이지는 손으로 고치지 않고 만들어 냄**: 한국어 페이지를 고친 뒤 `python3 tools/build_en.py`(bs4 필요). 번역표는 tools/tr.py(브릿지 표와 합친 것), 주마다 바뀌는 글(주보 제목·설교 제목·성경 본문·사진 수 등)은 build_en.py 안 RULES가 처리. 새 한국어 문장이 생기면 끝에 "MISSING"으로 알려 주니 tr.py에 영어를 넣고 다시 돌림('Language / 언어 선택'·'한국어' 2개는 일부러 남김).
+- 자동: .github/workflows/build-en.yml이 한국어 페이지가 main에 올라오거나 설교 자동 갱신이 끝나면 영어판을 다시 만들어 올림. 그래도 직접 고친 뒤에는 build_en.py를 함께 돌려 올리는 것이 좋음.
+- 영어에서 빼는 것: 케냐 배너의 작은 '케냐'(.ke-ko), 선교 카드의 작은 영어 꼬리표(.msn-mini > .msn-en). 주보·설교 그림·영상은 한국어 그대로.
+- 이름 표기: 임영호 Youngho Yim(Senior Pastor), 안유리 An Yu-ri, 김병현 Kim Byeong-hyeon, 윤성철 Yun Seong-cheol, 데이빗 양 David Yang, 도기성 Do Gi-seong. 케냐 지명 Inkisanjani · Engershuna · Kabuku. 계좌 예금주는 한국어 그대로.
+- 달력 일정을 넣을 땐 title_en(필요하면 note_en)도 함께.
 
 ## 하지 말 것 / 보류 중
 - 브릿지 홈페이지 링크: 11-11에 잠시 닫았다가 2026-11-14 다시 엶(nk.html 3곳).

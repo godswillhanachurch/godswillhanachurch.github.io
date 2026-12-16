@@ -2285,3 +2285,23 @@ i.k-mission{background:var(--k-mission,#2fa4e0)!important}.cal-bar.k-mission{bac
 @media (max-width:760px){.slides .af-time b,.slides .af-tag{height:22px!important;min-width:40px;padding:0 .5rem!important}}
 @media (max-width:760px){.slides>.slide.s3{height:100%!important;min-height:100%!important}}
 #kenya .ph img{object-position:0% 50%}
+
+/* 언어 버튼 KO | EN, 영어 페이지 (2026-12-16) — 브릿지 nbm.css에도 같은 규칙 */
+.lang-sw{display:inline-flex;align-items:center;flex:none;border:1px solid var(--line);border-radius:999px;padding:2px;margin-right:10px;background:#fff}
+.lang-sw a{font-size:13px;font-weight:700;letter-spacing:.04em;line-height:1;padding:.42rem .62rem;border-radius:999px;color:var(--muted);text-decoration:none}
+.lang-sw a:hover{color:var(--ink)}
+.lang-sw a[aria-current]{background:var(--pine);color:#fff}
+@media (max-width:1000px){.lang-sw{margin-left:auto}.lang-sw~.side-first{margin-left:0!important}}
+@media (max-width:480px){.lang-sw{margin-right:8px}.lang-sw~.side-toggle{margin-left:0!important}}
+/* 영어 페이지: 글자 사이를 조금 띄우고 긴 낱말은 줄바꿈 허용 */
+html[lang="en"] body{word-break:normal;overflow-wrap:anywhere}
+html[lang="en"] .side-nav a span{white-space:nowrap}
+html[lang="en"] .explore-card::after{content:"+  More"}
+html[lang="en"] .side-toggle{white-space:nowrap}
+@media (max-width:480px){.lang-sw{margin-right:6px}.lang-sw a{padding:.38rem .5rem;font-size:12px}html[lang="en"] .side-toggle{padding:.4rem .7rem}}
+html[lang="en"] .nbm-vp-en{display:none}
+/* 언어 버튼이 생겨서 메뉴의 English 칸은 숨김 */
+.side-nav a.nav-en{display:none!important}
+html[lang="en"] .staff .badge b{font-size:15px!important;line-height:1.2}html[lang="en"] .person.staff .badge .role{font-size:12px!important}
+html[lang="en"] .msn-chips li{white-space:nowrap;padding-left:6px;padding-right:6px}
+html[lang="en"] .slides .af-time b{width:auto!important;min-width:3.6em;padding-left:.5em!important;padding-right:.5em!important;white-space:nowrap}

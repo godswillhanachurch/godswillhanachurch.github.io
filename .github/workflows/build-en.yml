@@ -1,0 +1,33 @@
+name: 영어판 자동 만들기
+# 한국어 페이지(설교·주보 자동 갱신 포함)가 바뀌면 영어 페이지(en*.html)를 다시 만듭니다.
+on:
+  push:
+    branches: [main]
+    paths: ['index.html','about.html','greeting.html','welcome.html','news.html','mission.html','nk.html','tools/**']
+  workflow_run:
+    workflows: ['설교 영상 자동 갱신']
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: build-en
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install beautifulsoup4
+      - run: python3 tools/build_en.py
+      - name: 바뀐 것이 있으면 올리기
+        run: |
+          git config user.name godswillhanachurch
+          git config user.email godswillhanachurch@users.noreply.github.com
+          git add -A '*.html'
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -m "영어판 자동 갱신"
+          git pull --rebase -q && git push

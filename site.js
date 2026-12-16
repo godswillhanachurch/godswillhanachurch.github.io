@@ -15,6 +15,8 @@ document.querySelectorAll('a[href$="#life"]').forEach(function(a){a.addEventList
   var title=document.getElementById('bvTitle');
   function load(n){var b=B[n]; if(!b) return;
     imgs[0].src='bulletin-'+n+'-1.jpg?v=2'; imgs[1].src='bulletin-'+n+'-2.jpg';
+    if(document.documentElement.lang==='en'){var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],d=b[0].match(/(\d+)년 (\d+)월 (\d+)일/),v=b[1].match(/(\d+)권 (\d+)호/);
+      title.innerHTML='Bulletin · '+(d?M[d[2]-1]+' '+d[3]+', '+d[1]:b[0])+' <span>'+(v?'Vol. '+v[1]+' No. '+v[2]:b[1])+' (No. '+n+')</span>';return;}
     title.innerHTML=b[0]+' 주보 <span>'+b[1]+' (통권 '+n+'호)</span>';}
   function open(e){e.preventDefault();last=document.activeElement;load(this.getAttribute('data-b')||'450');show(0);v.hidden=false;document.body.style.overflow='hidden';document.getElementById('bvClose').focus()}
   function close(){v.hidden=true;document.body.style.overflow='';if(last)last.focus()}
@@ -218,17 +220,18 @@ if ('serviceWorker' in navigator) {
     pray:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.5A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 2.5C19 15.6 12 20 12 20z"/></svg>',
     map:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>'
   };
-  var inSite=/\/(index\.html)?$/.test(location.pathname)?'':'index.html';
+  var EN=document.documentElement.lang==='en', L=function(k,e){return EN?e:k};
+  var inSite=EN?(/\/en\.html$/.test(location.pathname)?'':'en.html'):(/\/(index\.html)?$/.test(location.pathname)?'':'index.html');
   var wrap=document.createElement('div'); wrap.className='ask';
-  wrap.innerHTML='<button type="button" class="ask-fab" aria-expanded="false" aria-controls="askPanel">'+I.q+'<span>문의하기</span></button>'
-   +'<div class="ask-panel" id="askPanel" role="dialog" aria-label="문의하기" hidden>'
-   +'<div class="ask-top"><b>무엇이 궁금하신가요?</b><button type="button" class="ask-x" aria-label="닫기">×</button></div>'
-   +'<p class="ask-lead">편하게 물어보세요. 확인하는 대로 답해 드리겠습니다.</p>'
+  wrap.innerHTML='<button type="button" class="ask-fab" aria-expanded="false" aria-controls="askPanel">'+I.q+'<span>'+L('문의하기','Contact')+'</span></button>'
+   +'<div class="ask-panel" id="askPanel" role="dialog" aria-label="'+L('문의하기','Contact us')+'" hidden>'
+   +'<div class="ask-top"><b>'+L('무엇이 궁금하신가요?','How can we help?')+'</b><button type="button" class="ask-x" aria-label="'+L('닫기','Close')+'">×</button></div>'
+   +'<p class="ask-lead">'+L('편하게 물어보세요. 확인하는 대로 답해 드리겠습니다.','Feel free to ask. We will reply as soon as we can.')+'</p>'
    +'<ul class="ask-list">'
-   +'<li><a href="welcome.html#faq">'+I.faq+'<span><b>자주 묻는 질문</b><small>예배·주차·등록 등 먼저 확인해 보세요</small></span></a></li>'
-   +'<li><a href="'+FORM+'" target="_blank" rel="noopener">'+I.mail+'<span><b>문의하기</b><small>궁금한 점을 남겨 주세요</small></span></a></li>'
-   +'<li><a href="https://forms.gle/axMa5vcBnpzwUkuK8" target="_blank" rel="noopener">'+I.pray+'<span><b>기도·심방 요청</b><small>언제든 신청해 주세요</small></span></a></li>'
-   +'<li><a href="'+inSite+'#visit">'+I.map+'<span><b>오시는 길 · 주차</b><small>신항동로 226 · 상가 2층</small></span></a></li>'
+   +'<li><a href="'+L('welcome.html','en-welcome.html')+'#faq">'+I.faq+'<span><b>'+L('자주 묻는 질문','FAQ')+'</b><small>'+L('예배·주차·등록 등 먼저 확인해 보세요','Worship, parking, registration and more')+'</small></span></a></li>'
+   +'<li><a href="'+FORM+'" target="_blank" rel="noopener">'+I.mail+'<span><b>'+L('문의하기','Ask a question')+'</b><small>'+L('궁금한 점을 남겨 주세요','Leave us your question (form in Korean)')+'</small></span></a></li>'
+   +'<li><a href="https://forms.gle/axMa5vcBnpzwUkuK8" target="_blank" rel="noopener">'+I.pray+'<span><b>'+L('기도·심방 요청','Prayer or visit request')+'</b><small>'+L('언제든 신청해 주세요','Anytime (form in Korean)')+'</small></span></a></li>'
+   +'<li><a href="'+inSite+'#visit">'+I.map+'<span><b>'+L('오시는 길 · 주차','Directions · Parking')+'</b><small>'+L('신항동로 226 · 상가 2층','226 Sinhangdong-ro · 2F')+'</small></span></a></li>'
    +'</ul></div>';
   document.body.appendChild(wrap);
   var fab=wrap.querySelector('.ask-fab'), panel=wrap.querySelector('.ask-panel');
@@ -240,6 +243,6 @@ if ('serviceWorker' in navigator) {
   panel.addEventListener('click',function(e){ if(e.target.closest('a')) open(false); });
   // 휴대폰 아래 바로가기 줄에 '문의하기' 추가
   var q=document.querySelector('nav.quick');
-  if(q && !q.querySelector('[data-ask]')){ var b=document.createElement('button'); b.type='button'; b.setAttribute('data-ask',''); b.textContent='문의하기'; q.appendChild(b); q.classList.add('quick-3'); }
+  if(q && !q.querySelector('[data-ask]')){ var b=document.createElement('button'); b.type='button'; b.setAttribute('data-ask',''); b.textContent=L('문의하기','Contact'); q.appendChild(b); q.classList.add('quick-3'); }
   document.addEventListener('click',function(e){ var t=e.target.closest('[data-ask]'); if(t){ e.preventDefault(); open(true); } });
 })();
