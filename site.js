@@ -36,18 +36,19 @@ document.querySelectorAll('a[href$="#life"]').forEach(function(a){a.addEventList
   document.getElementById('prev').onclick=function(){show(i-1);start()};
   document.getElementById('next').onclick=function(){show(i+1);start()};
   dots.forEach(function(d,k){d.onclick=function(){show(k);start()}});
-  function label(){pause.textContent=playing?'❚❚':'▶';pause.setAttribute('aria-label',playing?'자동 넘김 멈춤':'자동 넘김 시작')}
+  function label(){pause.textContent=playing?'❚❚':'▶';pause.setAttribute('aria-label',document.documentElement.lang==='en'?(playing?'Pause slideshow':'Play slideshow'):(playing?'자동 넘김 멈춤':'자동 넘김 시작'))}
   pause.onclick=function(){playing=!playing;label();start()};
   show(0);label();start();
   }
   var side=document.getElementById('side'), t=document.getElementById('sideToggle');
-  t.onclick=function(){var o=side.classList.toggle('open');t.setAttribute('aria-expanded',o);t.textContent=o?'닫기':'메뉴'};
-  document.querySelectorAll('.side-nav a').forEach(function(a){a.addEventListener('click',function(){side.classList.remove('open');t.setAttribute('aria-expanded','false');t.textContent='메뉴'})});
+  var EN=document.documentElement.lang==='en', TM=EN?'Menu':'메뉴', TC=EN?'Close':'닫기';
+  t.onclick=function(){var o=side.classList.toggle('open');t.setAttribute('aria-expanded',o);t.textContent=o?TC:TM};
+  document.querySelectorAll('.side-nav a').forEach(function(a){a.addEventListener('click',function(){side.classList.remove('open');t.setAttribute('aria-expanded','false');t.textContent=TM})});
 })();
 document.querySelectorAll('.copy').forEach(function(b){
   b.addEventListener('click',function(){
     var el=document.getElementById(b.dataset.copy), t=el.textContent;
-    function done(){var d=document.createElement('div');d.className='toast';d.textContent='계좌번호를 복사했습니다';document.body.appendChild(d);setTimeout(function(){d.remove()},1600)}
+    function done(){var d=document.createElement('div');d.className='toast';d.textContent=document.documentElement.lang==='en'?'Account number copied':'계좌번호를 복사했습니다';document.body.appendChild(d);setTimeout(function(){d.remove()},1600)}
     function sel(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r)}
     try{navigator.clipboard.writeText(t).then(done,sel)}catch(e){sel()}
   });
@@ -78,7 +79,7 @@ document.querySelectorAll('.m-tags').forEach(function(ul){
   function stopMedia(){vid.hidden=true; vid.removeAttribute('src'); mp4.pause(); mp4.hidden=true; mp4.removeAttribute('src'); mp4.removeAttribute('poster'); mp4.load();}
   function show(n){cur=n; var p=list[n]; stopMedia(); img.hidden=true;
     if(p.embed){vid.hidden=false; vid.src=p.embed;}
-    else if(p.video){mp4.hidden=false; if(p.poster) mp4.poster=p.poster; mp4.src=p.video; mp4.setAttribute('aria-label',p.cap||'영상');}
+    else if(p.video){mp4.hidden=false; if(p.poster) mp4.poster=p.poster; mp4.src=p.video; mp4.setAttribute('aria-label',p.cap||(document.documentElement.lang==='en'?'Video':'영상'));}
     else{img.hidden=false; img.src=p.src; img.alt=p.cap||'';} cap.textContent=p.cap||'';
     cnt.textContent=(n+1)+' / '+list.length; prev.disabled=n===0; next.disabled=n===list.length-1;
     prev.hidden=next.hidden=list.length<2;}

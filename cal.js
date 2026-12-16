@@ -3,7 +3,12 @@
 (function(){
   var box = document.getElementById('churchCal');
   if (!box || !window.fetch) return;
-  var WD = ['일','월','화','수','목','금','토'];
+  // 영어 페이지(<html lang="en">)에서는 영어로 보여 줍니다. 일정 이름은 events.json의 title_en·note_en을 씁니다.
+  var EN = document.documentElement.lang === 'en';
+  var WD = EN ? ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'] : ['일','월','화','수','목','금','토'];
+  var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function md(d){ return EN ? MON[d.getMonth()]+' '+d.getDate() : (d.getMonth()+1)+'월 '+d.getDate()+'일'; }
+  function tx(ko, en){ return EN ? en : ko; }
   var today = new Date(); today.setHours(0,0,0,0);
   var FIRST = new Date(2026, 10, 1);                       // 2026년 11월부터 공개
   var thisMonth = new Date(today.getFullYear(), today.getMonth(), 1);
@@ -15,7 +20,7 @@
   function key(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
   function parse(s){ var p = s.split('-'); return new Date(+p[0], +p[1]-1, +p[2]); }
   function esc(s){ return String(s||'').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-  function label(e){ return e.time ? esc(e.time) : (e.kind==='season' ? '절기' : (e.last ? '마감' : (e.range ? '기간' : (e.weekly ? '미정' : '종일')))); }
+  function label(e){ return e.time ? esc(e.time) : (e.kind==='season' ? tx('절기','Season') : (e.last ? tx('마감','Closes') : (e.range ? tx('기간','Period') : (e.weekly ? tx('미정','TBA') : tx('종일','All day'))))); }
   // 오늘 진행 중인 신청·기간 일정 (달력 위 안내 띠)
   function ongoing(){
     return (data.events||[]).filter(function(e){ return e.end && (e.pin || (e.kind||'special') === 'special') && parse(e.date) <= today && parse(e.end) >= today; })
@@ -62,22 +67,22 @@
     var atMin = +view <= +MIN;
     var h = ongoing().map(function(e){
       var b = parse(e.end), left = Math.round((b - today) / 864e5);
-      return '<p class="cal-band"><span class="cal-band-tag">'+(/신청/.test(e.title)?'신청 중':'진행 중')+'</span>'
-        + '<b>'+esc(e.title)+'</b><span class="cal-band-when">'+(b.getMonth()+1)+'월 '+b.getDate()+'일까지 <em>'+(left===0?'오늘 마감':'D-'+left)+'</em></span>'
+      return '<p class="cal-band"><span class="cal-band-tag">'+(/신청|sign/i.test(e.title)?tx('신청 중','Open'):tx('진행 중','Ongoing'))+'</span>'
+        + '<b>'+esc(e.title)+'</b><span class="cal-band-when">'+tx(md(b)+'까지','until '+md(b))+' <em>'+(left===0?tx('오늘 마감','Closes today'):'D-'+left)+'</em></span>'
         + (e.note?'<small>'+esc(e.note)+'</small>':'')
-        + (e.link?'<a class="cal-band-btn" href="'+esc(e.link)+'"'+(/^https?:/.test(e.link)?' target="_blank" rel="noopener"':'')+'>'+esc(e.linkText||'신청서 작성')+'</a>':'')+'</p>';
+        + (e.link?'<a class="cal-band-btn" href="'+esc(e.link)+'"'+(/^https?:/.test(e.link)?' target="_blank" rel="noopener"':'')+'>'+esc(e.linkText||tx('신청서 작성','Sign up'))+'</a>':'')+'</p>';
     }).join('');
-    h += '<div class="cal-head"><button type="button" class="cal-nav" data-go="-1" aria-label="이전 달"'+(atMin?' disabled':'')+'>‹</button>'
-      + '<strong class="cal-month">'+y+'년 '+(m+1)+'월</strong>'
-      + '<button type="button" class="cal-nav" data-go="1" aria-label="다음 달">›</button>'
-      + '<button type="button" class="cal-today" data-today>오늘</button></div>';
+    h += '<div class="cal-head"><button type="button" class="cal-nav" data-go="-1" aria-label="'+tx('이전 달','Previous month')+'"'+(atMin?' disabled':'')+'>‹</button>'
+      + '<strong class="cal-month">'+(EN?MON[m]+' '+y:y+'년 '+(m+1)+'월')+'</strong>'
+      + '<button type="button" class="cal-nav" data-go="1" aria-label="'+tx('다음 달','Next month')+'">›</button>'
+      + '<button type="button" class="cal-today" data-today>'+tx('오늘','Today')+'</button></div>';
     h += '<div class="cal-grid" role="grid"><div class="cal-row cal-wd" role="row">'
       + WD.map(function(w,i){ return '<span role="columnheader"'+(i===0?' class="sun"':'')+'>'+w+'</span>'; }).join('') + '</div><div class="cal-row" role="row">';
     for (var i = 0; i < first.getDay(); i++) h += '<span class="cal-empty"></span>';
     for (var d = 1; d <= days; d++){
       var dt = new Date(y, m, d), past = dt < today, ev = past ? [] : on(dt);
       var c = 'cal-day' + (dt.getDay()===0?' sun':'') + (+dt===+today?' today':'') + (+dt===+sel?' sel':'') + (past?' past':'');
-      h += '<button type="button" class="'+c+'" data-d="'+key(dt)+'"'+(past?' disabled aria-label="'+(m+1)+'월 '+d+'일 (지난 날)"':' aria-label="'+(m+1)+'월 '+d+'일 일정 '+ev.length+'개"')+(+dt===+sel?' aria-pressed="true"':'')+'>'
+      h += '<button type="button" class="'+c+'" data-d="'+key(dt)+'"'+(past?' disabled aria-label="'+md(dt)+tx(' (지난 날)',' (past)')+'"':' aria-label="'+md(dt)+tx(' 일정 '+ev.length+'개',' · '+ev.length+' events')+'"')+(+dt===+sel?' aria-pressed="true"':'')+'>'
         + '<span class="n">'+d+'</span><span class="cal-dots">'
         + ev.filter(function(e){ return (!e.range || e.last) && !e.span; }).map(function(e){ return e.special?'special':e.kind; }).filter(function(k,i,a){ return a.indexOf(k)===i; }).slice(0,4).map(function(k){ return '<i class="k-'+k+'"></i>'; }).join('') + '</span></button>';
       var bars = ev.filter(function(e){ return e.span; }).map(function(e, i){
@@ -85,21 +90,21 @@
         return '<span class="'+c+'" style="--i:'+i+'" title="'+esc(e.title)+'"></span>';
       }).join('');
       if (bars) h = h.replace(/<\/button>$/, bars + '</button>');
-      if (ev.some(function(e){ return e.last; })) h = h.replace(/<\/button>$/, '<span class="cal-tag">마감</span></button>');
+      if (ev.some(function(e){ return e.last; })) h = h.replace(/<\/button>$/, '<span class="cal-tag">'+tx('마감','Closes')+'</span></button>');
       if ((first.getDay()+d) % 7 === 0 && d < days) h += '</div><div class="cal-row" role="row">';
     }
     h += '</div></div>';
 
     var list = on(sel);
-    h += '<div class="cal-side"><div class="cal-list" aria-live="polite"><p class="cal-sel">'+(+sel===+today?'오늘 · ':'')+(sel.getMonth()+1)+'월 '+sel.getDate()+'일 ('+WD[sel.getDay()]+')</p>';
+    h += '<div class="cal-side"><div class="cal-list" aria-live="polite"><p class="cal-sel">'+(+sel===+today?tx('오늘 · ','Today · '):'')+md(sel)+' ('+WD[sel.getDay()]+')</p>';
     h += list.length ? '<ul>'+list.map(function(e){
         return '<li class="'+cls(e)+'"><b>'+label(e)+'</b><span>'+esc(e.title)+(e.note?'<small>'+esc(e.note)+'</small>':'')+'</span></li>';
-      }).join('')+'</ul>' : '<p class="cal-none">예정된 일정이 없습니다.</p>';
+      }).join('')+'</ul>' : '<p class="cal-none">'+tx('예정된 일정이 없습니다.','No events scheduled.')+'</p>';
     h += '</div>';
 
     var up = upcoming(3);
     if (up.length) {
-      h += '<div class="cal-up"><p class="cal-sel">다가오는 일정</p><ul>' + up.map(function(x){
+      h += '<div class="cal-up"><p class="cal-sel">'+tx('다가오는 일정','Coming up')+'</p><ul>' + up.map(function(x){
         var e = x.e, ds = x.a < x.show ? '~'+(x.b.getMonth()+1)+'.'+x.b.getDate() : (x.a.getMonth()+1)+'.'+x.a.getDate()+(e.end && +x.b !== +x.a ? '~'+(x.b.getMonth()===x.a.getMonth()?'':(x.b.getMonth()+1)+'.')+x.b.getDate() : ' ('+WD[x.a.getDay()]+')');
         var item = { kind: e.kind||'special', special: !e.replace && (e.kind||'special') === 'special' };
         return '<li class="'+cls(item)+'"><button type="button" class="cal-up-btn" data-jump="'+key(x.show)+'"><b>'+ds+'</b><span>'+esc(e.title)
@@ -128,6 +133,7 @@
   fetch(box.getAttribute('data-src') || 'events.json', { cache: 'no-cache' }).then(function(r){ return r.json(); })
     .then(function(d){
       if (ONLY === 'ministry') ['events','weekly','monthly'].forEach(function(k){ d[k] = (d[k] || []).filter(keep); });
+      if (EN) ['events','weekly','monthly'].forEach(function(k){ (d[k] || []).forEach(function(e){ if (e.title_en) e.title = e.title_en; if (e.note_en !== undefined) e.note = e.note_en; if (e.replace_en) e.replace = e.replace_en; }); });
       data = d; render(); })
-    .catch(function(){ box.innerHTML = '<p class="cal-none">일정을 불러오지 못했습니다. 잠시 후 다시 열어 주세요.</p>'; });
+    .catch(function(){ box.innerHTML = '<p class="cal-none">'+tx('일정을 불러오지 못했습니다. 잠시 후 다시 열어 주세요.','Could not load the schedule. Please try again shortly.')+'</p>'; });
 })();
