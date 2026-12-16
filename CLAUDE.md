@@ -93,6 +93,8 @@
 ## 교회이야기 대표 소식 (2026-12-06)
 - 대표 소식(news.html `article.feature.fs`)은 배너처럼 넘겨 보는 두 장: ① `#christmas` 성탄절 특별한 밤 예배(images/news-xmas.jpg — 홈 성탄 배너를 16:9로 찍은 그림, 누르면 #calendar) ② `#kenya` 2027 FaithMission 케냐(images/news-kenya.jpg, 누르면 신청서). 얼감감 프로젝트는 2026-12-06 사용자 요청으로 뺌. 아프리카 시리즈는 사용자 요청으로 뺌. 홈 성탄 배너를 누르면 news.html#christmas. 홈 '교회이야기' 바로가기 카드 사진은 images/explore-xmas.jpg(예전 explore-africa.jpg). 넘김 코드는 site.js 끝(.fs), 휴대폰에선 자동 넘김 없음.
 
+- 성탄 배너·소식 그림 교체(2026-12-16): 교회 성탄 포스터 디자인(밤하늘·별·마구간, 아이보리·샴페인 골드, 25만 붉은색)으로 바꿈. 홈 배너 바탕은 images/slide-xmas.jpg(PC)·slide-xmas-m.jpg(휴대폰 760px 이하), 글은 왼쪽 정렬(style.css 끝 '성탄 배너 — 포스터 디자인' 블록). 소식 그림 images/news-xmas.jpg, 바로가기 카드 images/explore-xmas.jpg, 포스터 전체 images/poster-xmas-2026.jpg('포스터 크게 보기' 링크). 같은 이름으로 그림을 바꾸면 주소 뒤 ?v= 날짜도 올릴 것.
+
 ## 영어판 (2026-12-16)
 - 영어 페이지: en.html(홈 — 예전 영어 안내 페이지를 대신함) · en-about · en-greeting · en-welcome · en-news · en-mission · en-nk. 머리글 '처음 오신 분' 버튼 왼쪽 KO | EN 버튼(.lang-sw)으로 같은 페이지의 다른 언어판으로 감. 예전 메뉴의 'English' 항목은 CSS로 숨김(.nav-en).
 - **영어 페이지는 손으로 고치지 않고 만들어 냄**: 한국어 페이지를 고친 뒤 `python3 tools/build_en.py`(bs4 필요). 번역표는 tools/tr.py(브릿지 표와 합친 것), 주마다 바뀌는 글(주보 제목·설교 제목·성경 본문·사진 수 등)은 build_en.py 안 RULES가 처리. 새 한국어 문장이 생기면 끝에 "MISSING"으로 알려 주니 tr.py에 영어를 넣고 다시 돌림('Language / 언어 선택'·'한국어' 2개는 일부러 남김).

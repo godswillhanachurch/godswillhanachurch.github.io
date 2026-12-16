@@ -2328,3 +2328,31 @@ html[lang="en"] .slides .af-time b{width:auto!important;min-width:3.6em;padding-
 html[lang="en"]:root body main .person.staff .badge b{font-size:15px!important;line-height:1.2!important;letter-spacing:-.02em}
 html[lang="en"]:root body main .person.staff .badge .role{font-size:12px!important}
 @media (max-width:760px){html[lang="en"]:root body main .person.staff .badge b{font-size:13px!important}html[lang="en"]:root body main .person.staff .badge .role{font-size:11px!important}}
+
+/* 성탄 배너 — 포스터 디자인(2026-12-16): 밤하늘·별·마구간 그림, 왼쪽 글, 아이보리·샴페인 골드, 25만 붉은색 */
+.s-xmas{background:#0f1d38!important}
+.s-xmas .xm-bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.s-xmas .xm-bg img{width:100%;height:100%;object-fit:cover;object-position:100% 62%;display:block}
+.s-xmas .slide-text *{text-shadow:0 1px 8px rgba(8,16,34,.6)}
+.s-xmas .af-pre{color:#e8ca8f!important}
+.s-xmas .slide-title{color:#f7f0e1!important}
+.s-xmas .xm-verse,.s-xmas .xm-invite,.s-xmas .xm-time li,.s-xmas .xm-time li.af-day{color:#f7f0e1!important}
+.s-xmas .xm-ref{color:#e8ca8f!important}
+.s-xmas .xm-time{border-top-color:rgba(232,202,143,.45)!important}
+.s-xmas .xm-time li b,.s-xmas .xm-time li.af-day b,.s-xmas .xm-time li.xm-t b,.s-xmas .xm-time li.xm-s b{background:#e8ca8f!important;color:#14233f!important}
+.s-xmas .xm-25{font-style:normal;color:#f0796b;font-weight:800;font-size:1.15em}
+@media (min-width:761px){
+  .s-xmas{justify-content:flex-start!important}
+  .s-xmas .slide-text{margin-inline:0 auto;max-width:58%;text-align:left;align-items:flex-start}
+  .s-xmas .xm-ref{display:inline;margin:0 0 0 .4rem!important}
+  .s-xmas .xm-time{justify-content:flex-start;flex-wrap:wrap!important;width:auto}
+}
+.s-xmas .xm-d{font-weight:inherit;white-space:nowrap}
+@media (min-width:761px) and (max-width:1000px){
+  .s-xmas .slide-text{max-width:62%;transform:translateY(-6px)}
+  .s-xmas .slide-title{font-size:2.1rem!important;margin:.05rem 0 .2rem!important}
+  .s-xmas .xm-verse{font-size:.95rem!important;line-height:1.5!important}
+  .s-xmas .xm-invite{font-size:.9rem!important;margin-top:.45rem!important}
+  .s-xmas .xm-time{margin-top:.55rem!important;padding-top:.55rem!important;gap:.35rem 1rem!important}
+  .s-xmas .xm-time li{font-size:.88rem!important}
+}
