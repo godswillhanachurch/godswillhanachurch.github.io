@@ -2323,3 +2323,8 @@ html[lang="en"] .slides .af-time b{width:auto!important;min-width:3.6em;padding-
   .thumb-en .thumb-meta{bottom:13%;font-size:12px!important}
   .thumb.thumb-en .play{display:grid!important;place-items:center;opacity:1!important;visibility:visible!important}
 }
+@media (max-width:760px){html[lang="en"] .staff .badge b{font-size:13.5px!important;line-height:1.2}html[lang="en"] .person.staff .badge .role{font-size:11px!important}}
+/* 영어판 교역자 원: 이름이 원 안에 들어가게(2026-12-16) */
+html[lang="en"]:root body main .person.staff .badge b{font-size:15px!important;line-height:1.2!important;letter-spacing:-.02em}
+html[lang="en"]:root body main .person.staff .badge .role{font-size:12px!important}
+@media (max-width:760px){html[lang="en"]:root body main .person.staff .badge b{font-size:13px!important}html[lang="en"]:root body main .person.staff .badge .role{font-size:11px!important}}
