@@ -89,7 +89,8 @@
       "date": "2026-12-23",
       "end": "2026-12-25",
       "time": "20:00",
-      "title": "성탄절 특별한 밤 예배", "title_en": "Christmas Special Evening Services",
+      "title": "성탄절 특별한 밤 예배", "title_en": "Christmas Special Evening Services", "note_en": "Potluck dinner · dinner at 6 PM on the 25th",
+      "note": "저녁식사는 포틀럭 · 25일은 저녁 6시 식사",
       "kind": "worship"
     },
     {
@@ -205,6 +206,20 @@
       "title": "회복 DTS 졸업식",
       "note": "높은뜻 하나되는교회",
       "kind": "special"
+    },
+    {
+      "date": "2026-12-27",
+      "time": "11:45",
+      "title": "다음세대 축복 예배", "title_en": "Next Generation blessing service", "note_en": "During the Sunday service",
+      "note": "주일예배 중",
+      "kind": "nextgen"
+    },
+    {
+      "date": "2027-01-01",
+      "title": "탈북민사역 (반찬사역) 쉼", "title_en": "No side-dish ministry this week", "note_en": "Resumes Friday, Jan 8",
+      "replace": "탈북민사역 (반찬사역)", "replace_en": "Side-dish ministry to North Korean defectors",
+      "note": "1월 8일(금)부터 다시 진행합니다",
+      "kind": "ministry"
     }
   ],
   "skip": [
