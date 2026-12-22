@@ -102,6 +102,7 @@
 - 영어에서 빼는 것: 케냐 배너의 작은 '케냐'(.ke-ko), 선교 카드의 작은 영어 꼬리표(.msn-mini > .msn-en). 주보·설교 그림·영상은 한국어 그대로.
 - 이름 표기: 임영호 Youngho Yim(Senior Pastor), 안유리 An Yu-ri, 김병현 Kim Byeong-hyeon, 윤성철 Yun Seong-cheol, 데이빗 양 David Yang, 도기성 Do Gi-seong. 케냐 지명 Inkisanjani · Engershuna · Kabuku. 계좌 예금주는 한국어 그대로.
 - 달력 일정을 넣을 땐 title_en(필요하면 note_en)도 함께.
+- **접속 국가별 자동 전환(2026-12-22, lang.js — 브릿지도 함께 씀)**: 한국 IP는 한국어, 해외 IP는 같은 내용의 영어 페이지로 자동 이동. 국가는 get.geojs.io(안 되면 api.country.is)로 확인해 쿠키 hana_cc에 12시간 기억, 둘 다 안 되면 열린 페이지 그대로. KO|EN 버튼을 직접 누르면 그 선택이 우선(쿠키 hana_lang 1년, 두 사이트 공통). 검색 로봇은 옮기지 않음(한국어 페이지 검색 노출 유지). `<script>` 줄은 build_en.py가 모든 페이지 title 아래에 넣음 — lang.js를 고치면 두 저장소 build_en.py의 ?v= 와 sw.js CORE 표기도 올릴 것.
 
 ## 하지 말 것 / 보류 중
 - 브릿지 홈페이지 링크: 11-11에 잠시 닫았다가 2026-11-14 다시 엶(nk.html 3곳).

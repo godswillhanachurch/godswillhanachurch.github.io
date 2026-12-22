@@ -99,7 +99,7 @@ def lang_switch(page, lang):
 
 
 def add_switch(html, page, lang):
-    html = re.sub(r'<div class="lang-sw".*?</div>', '', html, flags=re.S)
+    html = re.sub(r'(?:^[ \t]*\n)*^[ \t]*<div class="lang-sw".*?</div>\n?', '', html, flags=re.S | re.M)
     anchor = '  <a class="side-first"'
     assert anchor in html, page
     return html.replace(anchor, '  ' + lang_switch(page, lang) + '\n' + anchor, 1)
@@ -115,7 +115,9 @@ def build():
         ko = re.sub(r'\s*<link rel="alternate" hreflang="[^"]*"[^>]*>', '', ko)
         alt = (f'\n<link rel="alternate" hreflang="ko" href="https://godswillhana.org/{KO[p]}">'
                f'\n<link rel="alternate" hreflang="en" href="https://godswillhana.org/{EN[p]}">')
-        ko = ko.replace('</title>', '</title>' + alt, 1)
+        # 접속 국가에 따라 언어를 자동으로 바꾸는 스크립트(교회 저장소 lang.js)
+        ko = re.sub(r'\s*<script src="[^"]*lang\.js[^"]*"></script>', '', ko)
+        ko = ko.replace('</title>', '</title>' + alt + '\n<script src="/lang.js?v=20261222"></script>', 1)
         if ko != raw:
             open(ROOT + KO[p], 'w', encoding='utf-8').write(ko)
 

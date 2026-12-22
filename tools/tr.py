@@ -669,4 +669,6 @@ T = {
     '환영합니다 · Welcome': 'Welcome',
     '환영합니다!': 'Welcome!',
     '후원 안내': 'How to give',
+    '쟁기를 잡고 뒤돌아 보지 않는 사람': 'One Who Takes the Plow and Does Not Look Back',
+    '그리스도인의 책임감': 'The Responsibility of a Christian',
 }
