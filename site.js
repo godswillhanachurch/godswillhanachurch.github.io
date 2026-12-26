@@ -7,10 +7,10 @@ document.querySelectorAll('a[href$="#life"]').forEach(function(a){a.addEventList
   function show(n){cur=n;imgs.forEach(function(im,k){im.classList.toggle('on',k===n)});tabs.forEach(function(t,k){t.classList.toggle('on',k===n);t.setAttribute('aria-selected',k===n)})}
   // 최근 4주 주보만 보관합니다. 새 주보는 맨 위에 추가하고 가장 오래된 것은 지웁니다.
   var B={
+    '454':['2026년 12월 27일','제9권 52호'],
     '453':['2026년 12월 20일','제9권 51호'],
     '452':['2026년 12월 13일','제9권 50호'],
-    '451':['2026년 12월 6일','제9권 49호'],
-    '450':['2026년 11월 29일','제9권 48호']
+    '451':['2026년 12월 6일','제9권 49호']
   };
   var title=document.getElementById('bvTitle');
   function load(n){var b=B[n]; if(!b) return;
