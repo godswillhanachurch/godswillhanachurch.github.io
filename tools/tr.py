@@ -705,4 +705,13 @@ T = {
     '믿음은 완벽함이 아니라 신실함입니다.': 'Faith Is Not Perfection but Faithfulness',
     '다시 일어서는 믿음이란?': 'What Is a Faith That Rises Again?',
     '위기 앞에서도 하나님을 바라보십니까?': 'Do You Look to God Even in a Crisis?',
+    '후회도 되고 두렵기도 하지만': 'Even with Regret and Fear',
+    '칭찬보다 큰 초대, 즐거움': 'An Invitation Greater Than Praise: Joy',
+    '송구영신 예배와 선물교환': "New Year's Eve Service & Gift Exchange",
+    '12월 31일(목) 저녁 8시 30분 선물교환과 교제(선물은 1만원 정도), 밤 11시 송구영신 예배로 2027년을 함께 맞이합니다': "Thu, Dec 31: gift exchange and fellowship at 8:30 PM (please bring a gift worth about ₩10,000), then the New Year's Eve service at 11 PM as we welcome 2027 together",
+    '2027 FaithMission 케냐, 12월 31일 신청 마감': '2027 FaithMission Kenya: applications close Dec 31',
+    '2월 9일(화) 저녁 출국 · 2월 20일(토) 오전 귀국, 마사이 마을 인키산자니. 참여를 원하시면 홈페이지에서 신청서를 작성해 주세요': 'Depart Tue, Feb 9 (evening) · return Sat, Feb 20 (morning), Inkisanjani, a Maasai village. If you would like to join, please fill out the application form on our website',
+    '12월 27일 주일예배 중 원키즈·원틴즈·청년을 축복합니다': 'During the Sunday service on Dec 27, we bless our One Kids, One Teens and young adults',
+    '주보 뒷면: 교회이야기 「2026년 마지막 주일예배」와 광고(환영, 예배, 선교, 목장, 다음세대, 소식)': 'Bulletin back page: church story and announcements (in Korean)',
 }
+
