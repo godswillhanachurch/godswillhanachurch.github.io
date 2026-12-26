@@ -713,5 +713,6 @@ T = {
     '2월 9일(화) 저녁 출국 · 2월 20일(토) 오전 귀국, 마사이 마을 인키산자니. 참여를 원하시면 홈페이지에서 신청서를 작성해 주세요': 'Depart Tue, Feb 9 (evening) · return Sat, Feb 20 (morning), Inkisanjani, a Maasai village. If you would like to join, please fill out the application form on our website',
     '12월 27일 주일예배 중 원키즈·원틴즈·청년을 축복합니다': 'During the Sunday service on Dec 27, we bless our One Kids, One Teens and young adults',
     '주보 뒷면: 교회이야기 「2026년 마지막 주일예배」와 광고(환영, 예배, 선교, 목장, 다음세대, 소식)': 'Bulletin back page: church story and announcements (in Korean)',
+    '예수님은 우리를 미루지 않으셨습니다.': 'Jesus Did Not Put Us Off.',
 }
 
