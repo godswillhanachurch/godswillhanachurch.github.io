@@ -42,6 +42,7 @@ def md(m, d):
 RULES = [
     (r'^(\d{4})년 (\d{1,2})월 (\d{1,2})일 주보 \(통권 (\d+)호\)$', lambda g: f'Bulletin · {md(g[1], g[2])}, {g[0]} (No. {g[3]})'),
     (r'^(\d{4})년 (\d{1,2})월 (\d{1,2})일 주보$', lambda g: f'Bulletin · {md(g[1], g[2])}, {g[0]}'),
+    (r'^(\d{4})년 (\d{1,2})월 (\d{1,2})일$', lambda g: f'{md(g[1], g[2])}, {g[0]}'),
     (r'^제(\d+)권 (\d+)호 \(통권 (\d+)호\)$', lambda g: f'Vol. {g[0]} No. {g[1]} (No. {g[2]})'),
     (r'^주보 제(\d+)권 (\d+)호\(통권 (\d+)호\) 기준$', lambda g: f'As of bulletin Vol. {g[0]} No. {g[1]} (No. {g[2]})'),
     (r'^(\d{4})\. (\d{1,2})\. (\d{1,2}) 주일예배$', lambda g: f'Sunday Worship · {md(g[1], g[2])}, {g[0]}'),

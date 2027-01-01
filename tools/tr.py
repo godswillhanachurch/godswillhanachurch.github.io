@@ -714,5 +714,5 @@ T = {
     '12월 27일 주일예배 중 원키즈·원틴즈·청년을 축복합니다': 'During the Sunday service on Dec 27, we bless our One Kids, One Teens and young adults',
     '주보 뒷면: 교회이야기 「2026년 마지막 주일예배」와 광고(환영, 예배, 선교, 목장, 다음세대, 소식)': 'Bulletin back page: church story and announcements (in Korean)',
     '예수님은 우리를 미루지 않으셨습니다.': 'Jesus Did Not Put Us Off.',
+    '주일예배 말씀': 'Sunday Sermon',
 }
-
