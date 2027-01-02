@@ -82,7 +82,7 @@
 - 예약 작업 "주보 홈페이지 반영 (토·일 07:51, 19:51)" (trig_01DCYugBuDydukgyPGpVPFsa, 2026-12-07 다시 만듦 — 예전 trig_01EaFnb7fa2zKVsmqZCeNerD는 목록에서 사라졌음). 인원·헌금 가리기와 지울 이름 처리가 안내에 들어 있음.
 - A. 설교 카드 그림: 드라이브에서 찾지 않고(2026-11-23 사용자 요청) 주보 앞면의 제목·본문·설교자로 make_sermon_slide.py를 돌려 images/sermon-slide-YYYYMMDD.jpg를 만듦 (최근 2개만 유지).
 - B. 주보: 드라이브 '주보모음'(1EtINnXzQiCXV51iWvgbT79JITscg4jIg) / '2026년'(18YJYDZJQ3z-CUKhgkdVyp2931BWQM-kT)의 `하나되는주보_NNN_MMDD.pdf` → bulletin-NNN-1.jpg·-2.jpg, site.js `var B`(최근 4호), news.html 주보 표·보기, 바닥글, 소식 3개, events.json 갱신.
-- 주보 앞면의 인원·헌금 표는 2026-12-07부터 가려서 올립니다(사용자 요청). 변환 뒤 `python3 .github/scripts/blind_bulletin.py bulletin-NNN-1.jpg`로 표 내용을 흐리게 가리고 '인원·헌금 내역은 홈페이지에 공개하지 않습니다' 문구를 얹음(제목줄은 남김). site.js 주보 보기는 앞면을 `-1.jpg?v=3`(뒷면도 `-2.jpg?v=3`, 2027-01-03 455호 수정본 교체)로 불러 예전(가리기 전) 그림이 캐시에 남지 않게 함.
+- 주보 앞면의 인원·헌금 표는 2026-12-07부터 가려서 올립니다(사용자 요청). 변환 뒤 `python3 .github/scripts/blind_bulletin.py bulletin-NNN-1.jpg`로 표 내용을 흐리게 가리고 '인원·헌금 내역은 홈페이지에 공개하지 않습니다' 문구를 얹음(제목줄은 남김). site.js 주보 보기는 앞면을 `-1.jpg?v=4`(뒷면도 `-2.jpg?v=3`, 2027-01-03 455호 수정본 교체)로 불러 예전(가리기 전) 그림이 캐시에 남지 않게 함.
 - 단, 사용자가 정한 특정 이름(교회 청소 안내 등)은 홈페이지에 올릴 때 항상 지웁니다(2026-11-21). 이름은 공개 저장소에 적지 않고 예약 작업 "주보 홈페이지 반영" 안내에만 적혀 있습니다. 주보 이미지는 `HIDE='이름' python3 .github/scripts/bulletin_to_jpg.py 주보.pdf NNN .`(pymupdf 필요)로 만들면 그 이름과 앞 쉼표를 글자째 지우고 변환합니다.
 - 드라이브의 주소록 등 개인정보 파일은 열지 않습니다.
 
