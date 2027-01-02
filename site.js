@@ -14,7 +14,7 @@ document.querySelectorAll('a[href$="#life"]').forEach(function(a){a.addEventList
   };
   var title=document.getElementById('bvTitle');
   function load(n){var b=B[n]; if(!b) return;
-    imgs[0].src='bulletin-'+n+'-1.jpg?v=2'; imgs[1].src='bulletin-'+n+'-2.jpg';
+    imgs[0].src='bulletin-'+n+'-1.jpg?v=3'; imgs[1].src='bulletin-'+n+'-2.jpg?v=3';
     if(document.documentElement.lang==='en'){var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],d=b[0].match(/(\d+)년 (\d+)월 (\d+)일/),v=b[1].match(/(\d+)권 (\d+)호/);
       title.innerHTML='Bulletin · '+(d?M[d[2]-1]+' '+d[3]+', '+d[1]:b[0])+' <span>'+(v?'Vol. '+v[1]+' No. '+v[2]:b[1])+' (No. '+n+')</span>';return;}
     title.innerHTML=b[0]+' 주보 <span>'+b[1]+' (통권 '+n+'호)</span>';}
