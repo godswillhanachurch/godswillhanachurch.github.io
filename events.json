@@ -220,6 +220,18 @@
       "replace": "탈북민사역 (반찬사역)", "replace_en": "Side-dish ministry to North Korean defectors",
       "note": "1월 8일(금)부터 다시 진행합니다",
       "kind": "ministry"
+    },
+    {
+      "date": "2027-01-03", "time": "14:00",
+      "title": "연합목장 모임", "title_en": "Joint small group gathering",
+      "note": "주일 예배 후 · 모든 목장이 함께 모여 나눕니다", "note_en": "After Sunday service · all small groups meet together",
+      "kind": "group"
+    },
+    {
+      "date": "2027-01-25", "end": "2027-01-27",
+      "title": "원틴즈 겨울 캠프", "title_en": "One Teens Winter Camp",
+      "note": "부산장신대학교 · 주제 “Gospel, the Power of God” · 회비 49,000원", "note_en": "Busan Presbyterian University · Theme: “Gospel, the Power of God” · Fee ₩49,000",
+      "kind": "nextgen"
     }
   ],
   "skip": [
